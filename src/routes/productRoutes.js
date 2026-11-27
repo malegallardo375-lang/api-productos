@@ -1,0 +1,15 @@
+const express = require('express');
+const { body, param } = require('express-validator');
+const { listar, obtener, crear, actualizar, eliminar } = require('../controllers/productController');
+const { proteger } = require('../middleware/auth');
+const validar = require('../middleware/validate');
+const router = express.Router();
+const reglasProducto = [body('nombre').trim().isLength({ min: 2, max: 120 }).withMessage('Nombre entre 2 y 120 caracteres'), body('descripcion').trim().notEmpty().withMessage('La descripción es obligatoria'), body('precio').isFloat({ min: 0 }).withMessage('El precio debe ser un número mayor o igual a 0'), body('categoria').trim().notEmpty().withMessage('La categoría es obligatoria'), body('stock').isInt({ min: 0 }).withMessage('El stock debe ser un entero mayor o igual a 0')];
+const reglaId = param('id').isMongoId().withMessage('El ID no es válido');
+router.get('/', listar);
+router.get('/:id', reglaId, validar, obtener);
+router.post('/', proteger, reglasProducto, validar, crear);
+router.put('/:id', proteger, reglaId, reglasProducto, validar, actualizar);
+router.patch('/:id', proteger, reglaId, validar, actualizar);
+router.delete('/:id', proteger, reglaId, validar, eliminar);
+module.exports = router;

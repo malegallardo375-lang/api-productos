@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productos | Gestión privada</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div id="authView" class="auth-page">
+      <div class="auth-decoration"></div>
+
+      <section class="auth-box">
+        <div class="brand auth-brand">
+          <span class="brand-mark">P</span>
+          <div>
+            <strong>Productos</strong>
+            <small>Gestión de catálogo</small>
+          </div>
+        </div>
+
+        <div class="auth-copy">
+          <p class="eyebrow">API REST · MONGODB</p>
+          <h1>Tu catálogo,<br /><em>bajo control.</em></h1>
+          <p>Iniciá sesión para administrar tus productos.</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button id="showLogin" class="tab active" type="button">
+            Iniciar sesión
+          </button>
+          <button id="showRegister" class="tab" type="button">
+            Registrarme
+          </button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label>
+            Email
+            <input
+              id="loginEmail"
+              type="email"
+              placeholder="admin@ejemplo.com"
+              required
+            />
+          </label>
+
+          <label>
+            Contraseña
+            <input
+              id="loginPassword"
+              type="password"
+              placeholder="Ingresá tu contraseña"
+              required
+            />
+          </label>
+
+          <button type="submit">
+            Ingresar al panel
+            <span>→</span>
+          </button>
+          <p id="loginMessage" class="message"></p>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <label>
+            Nombre completo
+            <input
+              id="registerName"
+              type="text"
+              placeholder="Tu nombre"
+              required
+              minlength="2"
+            />
+          </label>
+
+          <label>
+            Email
+            <input
+              id="registerEmail"
+              type="email"
+              placeholder="tu@email.com"
+              required
+            />
+          </label>
+
+          <label>
+            Contraseña
+            <input
+              id="registerPassword"
+              type="password"
+              placeholder="Mínimo 6 caracteres"
+              required
+              minlength="6"
+            />
+          </label>
+
+          <button type="submit">
+            Crear cuenta
+            <span>→</span>
+          </button>
+          <p id="registerMessage" class="message"></p>
+        </form>
+
+        <p class="auth-note">
+          La información se guarda de forma segura en MongoDB.
+        </p>
+      </section>
+    </div>
+
+    <div id="dashboardView" class="hidden">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">P</span>
+          <div>
+            <strong>Productos</strong>
+            <small>Panel de gestión</small>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button id="viewProductsButton" class="button-secondary" type="button">
+            Ver productos
+          </button>
+          <span id="sessionInfo" class="session-info"></span>
+          <button id="logoutButton" class="button-secondary" type="button">
+            Cerrar sesión
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="hero dashboard-hero">
+          <div>
+            <p class="eyebrow">PANEL PRIVADO</p>
+            <h1>Gestioná tu catálogo.</h1>
+            <p class="hero-copy">
+              Agregá, actualizá y eliminá productos desde un solo lugar.
+            </p>
+          </div>
+          <div class="hero-shape">◆</div>
+        </section>
+
+        <section class="cards">
+          <article class="card form-card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">PRODUCTOS</p>
+                <h2 id="formTitle">Agregar producto</h2>
+              </div>
+              <span id="formTag" class="tag">POST</span>
+            </div>
+
+            <form id="productForm">
+              <div class="form-grid">
+                <label>
+                  Nombre
+                  <input id="nombre" required minlength="2" />
+                </label>
+                <label>
+                  Categoría
+                  <input id="categoria" required />
+                </label>
+              </div>
+
+              <label>
+                Descripción
+                <textarea id="descripcion" required></textarea>
+              </label>
+
+              <div class="form-grid">
+                <label>
+                  Precio
+                  <input id="precio" type="number" min="0" step="0.01" required />
+                </label>
+                <label>
+                  Stock
+                  <input id="stock" type="number" min="0" step="1" required />
+                </label>
+              </div>
+
+              <label>
+                Imagen (opcional)
+                <input id="imagen" type="url" placeholder="https://..." />
+              </label>
+
+              <div class="form-actions">
+                <button id="submitProduct" type="submit">
+                  Agregar producto
+                </button>
+                <button id="cancelEdit" class="button-secondary hidden" type="button">
+                  Cancelar edición
+                </button>
+              </div>
+            </form>
+
+            <p id="productMessage" class="message"></p>
+          </article>
+
+          <article class="card info-card">
+            <p class="eyebrow">SESIÓN ACTIVA</p>
+            <h2 id="welcomeName">Hola</h2>
+            <p>
+              Desde este panel podés administrar el inventario completo.
+            </p>
+
+            <div class="info-list">
+              <span><b>GET</b> Ver productos</span>
+              <span><b>POST</b> Crear producto</span>
+              <span><b>PATCH</b> Actualizar producto</span>
+              <span><b>DELETE</b> Eliminar producto</span>
+            </div>
+          </article>
+        </section>
+
+        <section id="inventory" class="catalog-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">INVENTARIO</p>
+              <h2>Productos disponibles</h2>
+            </div>
+          </div>
+
+          <div id="productsGrid" class="products-grid">
+            <div class="empty-state">Cargando productos...</div>
+          </div>
+        </section>
+      </main>
+
+      <footer>API REST de Productos · Node.js · Express · MongoDB</footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
