@@ -1,0 +1,42 @@
+ACTUALIZACIÓN DEL PANEL WEB
+
+1) Copiar la carpeta public/ completa dentro de la raíz del proyecto api-productos/.
+Debe quedar así:
+api-productos/public/index.html
+api-productos/public/styles.css
+api-productos/public/app.js
+
+2) Editar src/app.js.
+Después de esta línea:
+const express = require('express');
+
+agregar:
+const path = require('path');
+
+Después de esta línea:
+app.use(morgan('dev'));
+
+agregar:
+app.use('/panel', express.static(path.join(__dirname, '../public')));
+
+3) Editar README.md.
+Agregar antes de la sección "Opcionalmente, cargar datos de prueba":
+
+También incluye un panel web opcional en:
+http://localhost:3000/panel/
+
+El panel está construido con HTML, CSS y JavaScript vanilla dentro de public/. Consume la misma API que se prueba con Bruno. Permite iniciar sesión, listar productos y crear productos desde el navegador. Bruno sigue siendo útil para probar todos los endpoints del CRUD, especialmente actualizar y eliminar.
+
+4) Agregar también la explicación de diferencias respecto del profesor:
+
+## Por qué la estructura no es idéntica a la del profesor
+
+El repositorio del curso utiliza distintos estilos a lo largo de las clases. En algunos ejemplos se utiliza import/export, Express 5 y zod, y el archivo de entrada se llama src/index.js. En este trabajo se utiliza require, Express 4, express-validator y src/app.js. Son decisiones técnicas diferentes, pero ambas implementan una API REST válida.
+
+La organización general sí sigue el mismo criterio: config, controllers, middleware, models, routes y utils. La carpeta public/ es una mejora opcional para mostrar una interfaz web sin alterar la API ni las pruebas de Bruno.
+
+5) Reiniciar la API:
+npm run dev
+
+6) Abrir en el navegador:
+http://localhost:3000/panel/

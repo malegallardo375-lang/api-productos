@@ -1,0 +1,11 @@
+const express = require('express');
+const { body } = require('express-validator');
+const { registrar, login, perfil } = require('../controllers/authController');
+const validar = require('../middleware/validate');
+const { proteger } = require('../middleware/auth');
+const router = express.Router();
+const email = body('email').isEmail().withMessage('Debe ser un email válido').normalizeEmail();
+router.post('/registro', [body('nombre').trim().isLength({ min: 2 }).withMessage('El nombre debe tener al menos 2 caracteres'), email, body('password').isLength({ min: 6 }).withMessage('La contraseña debe tener al menos 6 caracteres')], validar, registrar);
+router.post('/login', [email, body('password').notEmpty().withMessage('La contraseña es obligatoria')], validar, login);
+router.get('/perfil', proteger, perfil);
+module.exports = router;

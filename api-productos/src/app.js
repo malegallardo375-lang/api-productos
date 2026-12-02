@@ -1,0 +1,26 @@
+require('dotenv').config();
+require('express-async-errors');
+const express = require('express');
+const path = require('path');
+const cors = require('cors');
+const helmet = require('helmet');
+const morgan = require('morgan');
+const connectDB = require('./config/db');
+const authRoutes = require('./routes/authRoutes');
+const productRoutes = require('./routes/productRoutes');
+const errorHandler = require('./middleware/error');
+
+const app = express();
+connectDB();
+app.use(helmet());
+app.use(cors());
+app.use(express.json());
+app.use(morgan('dev'));
+app.use('/panel', express.static(path.join(__dirname, '../public')));
+app.get('/', (req, res) => res.json({ ok: true, mensaje: 'API de Productos funcionando', endpoints: ['/api/auth', '/api/productos'] }));
+app.use('/api/auth', authRoutes);
+app.use('/api/productos', productRoutes);
+app.use((req, res) => res.status(404).json({ ok: false, mensaje: 'Ruta no encontrada' }));
+app.use(errorHandler);
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Servidor ejecutándose en http://localhost:${PORT}`));

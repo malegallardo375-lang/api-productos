@@ -1,0 +1,31 @@
+meta {
+  name: Crear producto
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/productos
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "nombre": "Mouse inalámbrico",
+    "descripcion": "Mouse ergonómico con conexión Bluetooth",
+    "precio": 25000,
+    "categoria": "Periféricos",
+    "stock": 30,
+    "imagen": "https://ejemplo.com/mouse.jpg",
+    "activo": true
+  }
+}
